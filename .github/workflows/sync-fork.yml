@@ -17,6 +17,6 @@ jobs:
             # The default token cannot update files under .github/workflows, so a sync that brings in workflow changes needs a SYNC_TOKEN secret with the workflow scope
             - name: Sync default branch
               env:
-                  GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+                  GH_TOKEN: ${{ secrets.PAT || github.token }}
                   FORK_REPO: ${{ github.repository }}
               run: gh repo sync "${FORK_REPO}"
