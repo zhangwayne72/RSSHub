@@ -678,29 +678,6 @@
       }
     ]
   },
-  "dianping.com": {
-    "_name": "大众点评",
-    ".": [
-      {
-        "title": "用户动态",
-        "docs": "https://docs.rsshub.app/routes/dianping",
-        "source": [
-          "/member/:id"
-        ],
-        "target": "/dianping/dianping/user/:id"
-      }
-    ],
-    "m": [
-      {
-        "title": "用户动态",
-        "docs": "https://docs.rsshub.app/routes/dianping",
-        "source": [
-          "/userprofile/:id"
-        ],
-        "target": "/dianping/dianping/user/:id"
-      }
-    ]
-  },
   "dingshao.cn": {
     "_name": "盯梢",
     "www": [
@@ -1744,6 +1721,29 @@
           "/blog"
         ],
         "target": "/deltaio/blog"
+      }
+    ]
+  },
+  "dianping.com": {
+    "_name": "大众点评",
+    ".": [
+      {
+        "title": "用户动态",
+        "docs": "https://docs.rsshub.app/routes/dianping",
+        "source": [
+          "/member/:id"
+        ],
+        "target": "/dianping/dianping/user/:id"
+      }
+    ],
+    "m": [
+      {
+        "title": "用户动态",
+        "docs": "https://docs.rsshub.app/routes/dianping",
+        "source": [
+          "/userprofile/:id"
+        ],
+        "target": "/dianping/dianping/user/:id"
       }
     ]
   },
@@ -4649,6 +4649,27 @@
           "/subscriber-only"
         ],
         "target": "/newslaundry/subscriber-only"
+      }
+    ]
+  },
+  "nhentai.net": {
+    "_name": "nhentai",
+    ".": [
+      {
+        "title": "Filter",
+        "docs": "https://docs.rsshub.app/routes/nhentai",
+        "source": [
+          "/:key/:keyword"
+        ],
+        "target": "/nhentai/index/:key/:keyword"
+      },
+      {
+        "title": "Advanced Search",
+        "docs": "https://docs.rsshub.app/routes/nhentai",
+        "source": [
+          "/search/"
+        ],
+        "target": "/nhentai/search/:keyword/:mode?"
       }
     ]
   },
@@ -60785,27 +60806,6 @@
       }
     ]
   },
-  "nhentai.net": {
-    "_name": "nhentai",
-    ".": [
-      {
-        "title": "Filter",
-        "docs": "https://docs.rsshub.app/routes/nhentai",
-        "source": [
-          "/:key/:keyword"
-        ],
-        "target": "/nhentai/index/:key/:keyword"
-      },
-      {
-        "title": "Advanced Search",
-        "docs": "https://docs.rsshub.app/routes/nhentai",
-        "source": [
-          "/search/"
-        ],
-        "target": "/nhentai/search/:keyword/:mode?"
-      }
-    ]
-  },
   "nintendo.co.jp": {
     "_name": "Nintendo",
     ".": [
@@ -63301,14 +63301,6 @@
     "_name": "知乎",
     "www": [
       {
-        "title": "用户想法",
-        "docs": "https://docs.rsshub.app/routes/zhihu",
-        "source": [
-          "/people/:id/pins"
-        ],
-        "target": "/zhihu/people/pins/:id"
-      },
-      {
         "title": "xhu - 收藏夹",
         "docs": "https://docs.rsshub.app/routes/zhihu",
         "source": [
@@ -63355,6 +63347,14 @@
           "/people/:id/answers"
         ],
         "target": "/zhihu/people/answers/:id"
+      },
+      {
+        "title": "用户想法",
+        "docs": "https://docs.rsshub.app/routes/zhihu",
+        "source": [
+          "/people/:id/pins"
+        ],
+        "target": "/zhihu/people/pins/:id"
       },
       {
         "title": "用户文章",

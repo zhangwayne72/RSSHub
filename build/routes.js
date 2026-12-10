@@ -2449,59 +2449,6 @@ export default {
     "url": "dblp.org",
     "lang": "en"
   },
-  "dianping": {
-    "routes": {
-      "/user/:id": {
-        "path": "/user/:id",
-        "categories": [
-          "shopping"
-        ],
-        "example": "/dianping/user/808259118",
-        "parameters": {
-          "id": "User id，打开网页端从 URL 中获取，在 `/member/:id` 中"
-        },
-        "features": {
-          "requireConfig": [
-            {
-              "name": "DIANPING_COOKIE",
-              "optional": false,
-              "description": "大众点评的 Cookie"
-            }
-          ],
-          "requirePuppeteer": false,
-          "antiCrawler": false,
-          "supportBT": false,
-          "supportPodcast": false,
-          "supportScihub": false
-        },
-        "radar": [
-          {
-            "source": [
-              "dianping.com/member/:id"
-            ],
-            "target": "/dianping/user/:id"
-          },
-          {
-            "source": [
-              "m.dianping.com/userprofile/:id"
-            ],
-            "target": "/dianping/user/:id"
-          }
-        ],
-        "name": "用户动态",
-        "maintainers": [
-          "pseudoyu"
-        ],
-        "description": "获取用户点评、签到、攻略等动态。",
-        "location": "user.ts",
-        "module": () => import('@/routes/dianping/user.ts')
-      }
-    },
-    "apiRoutes": {},
-    "name": "大众点评",
-    "url": "dianping.com",
-    "lang": "zh-CN"
-  },
   "dingshao": {
     "routes": {
       "/share/:shortId": {
@@ -6726,6 +6673,59 @@ export default {
     "name": "Delta Lake",
     "url": "delta.io",
     "lang": "en"
+  },
+  "dianping": {
+    "routes": {
+      "/user/:id": {
+        "path": "/user/:id",
+        "categories": [
+          "shopping"
+        ],
+        "example": "/dianping/user/808259118",
+        "parameters": {
+          "id": "User id，打开网页端从 URL 中获取，在 `/member/:id` 中"
+        },
+        "features": {
+          "requireConfig": [
+            {
+              "name": "DIANPING_COOKIE",
+              "optional": false,
+              "description": "大众点评的 Cookie"
+            }
+          ],
+          "requirePuppeteer": false,
+          "antiCrawler": false,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "dianping.com/member/:id"
+            ],
+            "target": "/dianping/user/:id"
+          },
+          {
+            "source": [
+              "m.dianping.com/userprofile/:id"
+            ],
+            "target": "/dianping/user/:id"
+          }
+        ],
+        "name": "用户动态",
+        "maintainers": [
+          "pseudoyu"
+        ],
+        "description": "获取用户点评、签到、攻略等动态。",
+        "location": "user.ts",
+        "module": () => import('@/routes/dianping/user.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "大众点评",
+    "url": "dianping.com",
+    "lang": "zh-CN"
   },
   "dockerhub": {
     "routes": {
@@ -17836,6 +17836,77 @@ export default {
     "url": "newslaundry.com",
     "categories": [
       "new-media"
+    ],
+    "lang": "en"
+  },
+  "nhentai": {
+    "routes": {
+      "/index/:key/:keyword/:mode?": {
+        "path": "/index/:key/:keyword/:mode?",
+        "example": "/nhentai/index/language/chinese",
+        "parameters": {
+          "key": "Filter term, can be: `parody`, `character`, `tag`, `artist`, `group`, `language` or `category`",
+          "keyword": "Filter value",
+          "mode": "mode, `simple` to only show cover, `detail` to show all pages, `torrent` to include Magnet URI, need login, refer to [Route-specific Configurations](https://docs.rsshub.app/deploy/config#route-specific-configurations), default to `simple`"
+        },
+        "features": {
+          "requirePuppeteer": false,
+          "antiCrawler": true,
+          "supportBT": true,
+          "nsfw": true
+        },
+        "radar": [
+          {
+            "source": [
+              "nhentai.net/:key/:keyword"
+            ],
+            "target": "/index/:key/:keyword"
+          }
+        ],
+        "name": "Filter",
+        "maintainers": [
+          "MegrezZhu",
+          "hoilc",
+          "pseudoyu"
+        ],
+        "location": "index.ts",
+        "module": () => import('@/routes/nhentai/index.ts')
+      },
+      "/search/:keyword/:mode?": {
+        "path": "/search/:keyword/:mode?",
+        "example": "/nhentai/search/language%3Ajapanese+-scat+-yaoi+-guro+-\"mosaic+censorship\"",
+        "parameters": {
+          "keyword": "Keywords for search. You can copy the content after `q=` after searching on the original website, or you can enter it directly. See the [official website](https://nhentai.net/info/) for details",
+          "mode": "mode, `simple` to only show cover, `detail` to show all pages, `torrent` to include Magnet URI, need login, refer to [Route-specific Configurations](https://docs.rsshub.app/deploy/config#route-specific-configurations), default to `simple`"
+        },
+        "features": {
+          "requirePuppeteer": false,
+          "antiCrawler": true,
+          "supportBT": true,
+          "nsfw": true
+        },
+        "radar": [
+          {
+            "source": [
+              "nhentai.net/search/"
+            ]
+          }
+        ],
+        "name": "Advanced Search",
+        "maintainers": [
+          "MegrezZhu",
+          "hoilc",
+          "pseudoyu"
+        ],
+        "location": "search.ts",
+        "module": () => import('@/routes/nhentai/search.ts')
+      }
+    },
+    "apiRoutes": {},
+    "name": "nhentai",
+    "url": "nhentai.net",
+    "categories": [
+      "anime"
     ],
     "lang": "en"
   },
@@ -162500,77 +162571,6 @@ export default {
     ],
     "lang": "zh-CN"
   },
-  "nhentai": {
-    "routes": {
-      "/index/:key/:keyword/:mode?": {
-        "path": "/index/:key/:keyword/:mode?",
-        "example": "/nhentai/index/language/chinese",
-        "parameters": {
-          "key": "Filter term, can be: `parody`, `character`, `tag`, `artist`, `group`, `language` or `category`",
-          "keyword": "Filter value",
-          "mode": "mode, `simple` to only show cover, `detail` to show all pages, `torrent` to include Magnet URI, need login, refer to [Route-specific Configurations](https://docs.rsshub.app/deploy/config#route-specific-configurations), default to `simple`"
-        },
-        "features": {
-          "requirePuppeteer": true,
-          "antiCrawler": true,
-          "supportBT": true,
-          "nsfw": true
-        },
-        "radar": [
-          {
-            "source": [
-              "nhentai.net/:key/:keyword"
-            ],
-            "target": "/index/:key/:keyword"
-          }
-        ],
-        "name": "Filter",
-        "maintainers": [
-          "MegrezZhu",
-          "hoilc",
-          "pseudoyu"
-        ],
-        "location": "index.ts",
-        "module": () => import('@/routes/nhentai/index.ts')
-      },
-      "/search/:keyword/:mode?": {
-        "path": "/search/:keyword/:mode?",
-        "example": "/nhentai/search/language%3Ajapanese+-scat+-yaoi+-guro+-\"mosaic+censorship\"",
-        "parameters": {
-          "keyword": "Keywords for search. You can copy the content after `q=` after searching on the original website, or you can enter it directly. See the [official website](https://nhentai.net/info/) for details",
-          "mode": "mode, `simple` to only show cover, `detail` to show all pages, `torrent` to include Magnet URI, need login, refer to [Route-specific Configurations](https://docs.rsshub.app/deploy/config#route-specific-configurations), default to `simple`"
-        },
-        "features": {
-          "requirePuppeteer": true,
-          "antiCrawler": true,
-          "supportBT": true,
-          "nsfw": true
-        },
-        "radar": [
-          {
-            "source": [
-              "nhentai.net/search/"
-            ]
-          }
-        ],
-        "name": "Advanced Search",
-        "maintainers": [
-          "MegrezZhu",
-          "hoilc",
-          "pseudoyu"
-        ],
-        "location": "search.ts",
-        "module": () => import('@/routes/nhentai/search.ts')
-      }
-    },
-    "apiRoutes": {},
-    "name": "nhentai",
-    "url": "nhentai.net",
-    "categories": [
-      "anime"
-    ],
-    "lang": "en"
-  },
   "nintendo": {
     "routes": {
       "/eshop/jp": {
@@ -170695,37 +170695,6 @@ export default {
         "location": "pin/hotlist.ts",
         "module": () => import('@/routes/zhihu/pin/hotlist.ts')
       },
-      "/people/pins/:id": {
-        "path": "/people/pins/:id",
-        "categories": [
-          "social-media"
-        ],
-        "example": "/zhihu/people/pins/kan-dan-45",
-        "parameters": {
-          "id": "作者 id，可在用户主页 URL 中找到"
-        },
-        "features": {
-          "requireConfig": false,
-          "requirePuppeteer": false,
-          "antiCrawler": true,
-          "supportBT": false,
-          "supportPodcast": false,
-          "supportScihub": false
-        },
-        "radar": [
-          {
-            "source": [
-              "www.zhihu.com/people/:id/pins"
-            ]
-          }
-        ],
-        "name": "用户想法",
-        "maintainers": [
-          "xyqfer"
-        ],
-        "location": "pin/people.ts",
-        "module": () => import('@/routes/zhihu/pin/people.ts')
-      },
       "/xhu/people/answers/:hexId": {
         "path": "/xhu/people/answers/:hexId",
         "categories": [
@@ -171106,6 +171075,37 @@ export default {
         "description": "`ZHIHU_COOKIES` 同时包含 `d_c0` 和 `__zse_ck` 时，通过签名请求获取每题前 3 条默认排序的回答，不要求 `z_c0`，无需浏览器。未配置完整 Cookie 或回答请求失败时保留问题摘要。",
         "location": "hot.ts",
         "module": () => import('@/routes/zhihu/hot.ts')
+      },
+      "/people/pins/:id": {
+        "path": "/people/pins/:id",
+        "categories": [
+          "social-media"
+        ],
+        "example": "/zhihu/people/pins/kan-dan-45",
+        "parameters": {
+          "id": "作者 id，可在用户主页 URL 中找到"
+        },
+        "features": {
+          "requireConfig": false,
+          "requirePuppeteer": false,
+          "antiCrawler": true,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "www.zhihu.com/people/:id/pins"
+            ]
+          }
+        ],
+        "name": "用户想法",
+        "maintainers": [
+          "xyqfer"
+        ],
+        "location": "pin/people.ts",
+        "module": () => import('@/routes/zhihu/pin/people.ts')
       },
       "/posts/:usertype/:id": {
         "path": "/posts/:usertype/:id",
