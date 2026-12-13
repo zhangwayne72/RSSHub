@@ -758,19 +758,6 @@
       }
     ]
   },
-  "foreverblog.cn": {
-    "_name": "十年之约",
-    "www": [
-      {
-        "title": "最新文章",
-        "docs": "https://docs.rsshub.app/routes/foreverblog",
-        "source": [
-          "/feeds.html"
-        ],
-        "target": "/foreverblog/feeds"
-      }
-    ]
-  },
   "forwardfuture.com": {
     "_name": "Forward Future",
     ".": [
@@ -13681,14 +13668,14 @@
       }
     ]
   },
-  "baobua.net": {
+  "baobua.com": {
     "_name": "BaoBua",
     ".": [
       {
         "title": "Category",
         "docs": "https://docs.rsshub.app/routes/baobua",
         "source": [
-          "/category/:category"
+          "/cat/:category"
         ],
         "target": "/baobua/category/:category"
       },
@@ -14122,13 +14109,13 @@
     ]
   },
   "blogread.cn": {
-    "_name": "IT博客技术大学习",
+    "_name": "技术头条",
     ".": [
       {
         "title": "最新文章",
         "docs": "https://docs.rsshub.app/routes/blogread",
         "source": [
-          "/it/newest"
+          "/news/newest.php"
         ],
         "target": "/blogread/newest"
       }
@@ -36076,7 +36063,7 @@
   },
   "my-formosa.com.tw": {
     "_name": "美麗島電子報",
-    ".": [
+    "m": [
       {
         "title": "首頁",
         "docs": "https://docs.rsshub.app/routes/my-formosa",
@@ -36160,19 +36147,6 @@
           "/"
         ],
         "target": "/myfigurecollection/:category?/:language?"
-      }
-    ]
-  },
-  "nahs.org.cn": {
-    "_name": "全国畜牧总站",
-    "www": [
-      {
-        "title": "监测预警",
-        "docs": "https://docs.rsshub.app/routes/nahs",
-        "source": [
-          "/jcyj/:category/"
-        ],
-        "target": "/nahs/jcyj/:category"
       }
     ]
   },
@@ -52874,7 +52848,7 @@
       }
     ]
   },
-  "hao6v.cc": {
+  "hao6v.me": {
     "_name": "6v 电影",
     "www": [
       {
