@@ -1,19 +1,19 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "hono",
-  "outputDirectory": "src",
-  "functions": {
-    "src/server.mjs": {
-      "includeFiles": "node_modules/.pnpm/{patchright-core@*,header-generator@*,pac-proxy-agent@*}/node_modules/**"
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": "hono",
+    "outputDirectory": "src",
+    "functions": {
+        "src/server.mjs": {
+            "includeFiles": "node_modules/.pnpm/{patchright-core@*,header-generator@*,pac-proxy-agent@*}/node_modules/**"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/favicon.ico",
+            "destination": "/favicon.png"
+        }
+    ],
+    "github": {
+        "silent": true
     }
-  },
-  "rewrites": [
-    {
-      "source": "/favicon.ico",
-      "destination": "/favicon.png"
-    }
-  ],
-  "github": {
-    "silent": true
-  }
 }
